@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "npm --prefix web ci && VITE_LAPTOP_BACKEND=1 npm --prefix web run build",
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/proxy?__path=:path*" },
+    { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }
+  ]
+}
